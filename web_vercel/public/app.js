@@ -87,7 +87,7 @@
         });
       }
       inputName = session.inputNames[0] || "images";
-      statusEl.textContent = "NTbr1 sẵn sàng (80 lớp COCO)";
+      statusEl.textContent = "NTbr1 sẵn sàng (Epoch 18 · 80 lớp COCO)";
       statusEl.classList.add("ready");
       if (loadedImage) btnRunImg.disabled = false;
     } catch (err) {
