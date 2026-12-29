@@ -1,0 +1,50 @@
+# Example remote training profiles. Reference environment variable names only — never put real secrets here.
+default_profile: "kaggle_gpu"
+
+quality_gates:
+  min_map50: 0.90
+  min_precision: 0.90
+  max_empty_fp_rate: 0.01
+
+checkpoint_sync:
+  save_every_epochs: 5
+  keep_last: 2
+  auto_export_onnx: true
+  auto_calibrate_thresholds: true
+
+profiles:
+  kaggle_gpu:
+    backend: "kaggle"
+    enabled: true
+    username_env: "KAGGLE_USERNAME"
+    key_env: "KAGGLE_KEY"
+    dataset_slug_prefix: "b2-dataset"
+    kernel_slug_prefix: "b2-train"
+    is_private: true
+    enable_gpu: true
+    accelerator: "NvidiaTeslaT4"
+    poll_interval_seconds: 30
+    timeout_minutes: 180
+
+  colab_drive:
+    backend: "colab"
+    enabled: true
+    drive_sync_dir_env: "B2_COLAB_DRIVE_DIR"
+    notebook_name: "b2_colab_train.ipynb"
+    done_flag_file: "DONE.flag"
+    rest_endpoint_url_env: "B2_COLAB_REST_URL"
+    api_token_env: "B2_REMOTE_API_TOKEN"
+    poll_interval_seconds: 20
+
+  linux_ssh_api:
+    backend: "ssh_api"
+    enabled: false
+    mode: "ssh"
+    host_env: "B2_SSH_HOST"
+    port: 22
+    username_env: "B2_SSH_USER"
+    ssh_key_path_env: "B2_SSH_KEY_PATH"
+    known_hosts_check: true
+    remote_work_dir: "/var/tmp/b2_jobs"
+    api_endpoint_url_env: "B2_REMOTE_API_URL"
+    api_token_env: "B2_REMOTE_API_TOKEN"

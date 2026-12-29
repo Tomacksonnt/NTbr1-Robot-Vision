@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NTbr1</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <h1>NTbr1</h1>
+      <span id="model-status" class="status-pill">Đang tải model NTbr1...</span>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="realtime" role="tab">Nhận diện Realtime (Webcam)</button>
+      <button class="tab" data-tab="image" role="tab">Nhận diện ảnh (NTbr1)</button>
+    </nav>
+
+    <section id="tab-realtime" class="panel active">
+      <div class="grid">
+        <div class="card">
+          <div class="card-label">Webcam trực tiếp</div>
+          <div class="media-box">
+            <video id="webcam-video" autoplay playsinline muted></video>
+            <div id="webcam-placeholder" class="placeholder">Bấm "Bật Webcam" để bắt đầu nhận diện trực tiếp</div>
+          </div>
+          <div class="controls">
+            <div class="slider-row">
+              <label for="rt-conf">Ngưỡng tin cậy: <strong id="rt-conf-val">0.30</strong></label>
+              <input id="rt-conf" type="range" min="0.05" max="0.95" step="0.05" value="0.30" />
+            </div>
+            <div class="btn-row">
+              <button id="btn-start-cam" class="btn btn-primary">Bật Webcam</button>
+              <button id="btn-stop-cam" class="btn btn-danger" disabled>Tắt Webcam</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-label">
+            <span>Kết quả NTbr1 Realtime</span>
+            <span id="rt-fps" class="fps-badge">0.0 FPS</span>
+          </div>
+          <div class="media-box">
+            <canvas id="rt-canvas"></canvas>
+          </div>
+          <pre id="rt-json" class="json-box">{ "status": "Chờ bật webcam" }</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-image" class="panel">
+      <div class="grid">
+        <div class="card">
+          <div class="card-label">Ảnh đầu vào</div>
+          <label class="dropzone" for="img-input">
+            <input id="img-input" type="file" accept="image/*" hidden />
+            <img id="img-preview" alt="" hidden />
+            <span id="img-placeholder">Kéo thả hoặc bấm để chọn ảnh (.jpg, .png, .webp)</span>
+          </label>
+          <div class="controls">
+            <div class="slider-row">
+              <label for="img-conf">Ngưỡng tin cậy: <strong id="img-conf-val">0.25</strong></label>
+              <input id="img-conf" type="range" min="0.05" max="0.95" step="0.05" value="0.25" />
+            </div>
+            <div class="btn-row">
+              <button id="btn-run-img" class="btn btn-primary" disabled>Nhận diện</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-label">
+            <span>Kết quả NTbr1</span>
+            <span id="img-ms" class="fps-badge">0 ms</span>
+          </div>
+          <div class="media-box">
+            <canvas id="img-canvas"></canvas>
+          </div>
+          <pre id="img-json" class="json-box">{ "num_detections": 0, "detections": [] }</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

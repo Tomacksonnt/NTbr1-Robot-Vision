@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "B2 Model Metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "model_name",
+    "input_shape",
+    "output_format",
+    "classes",
+    "nms_iou_threshold",
+    "temporal_filter"
+  ],
+  "properties": {
+    "model_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "input_shape": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "strides": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "minItems": 1,
+      "default": [8, 16, 32]
+    },
+    "reg_max": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 16
+    },
+    "nms_enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "output_format": {
+      "type": "string",
+      "enum": [
+        "xywh_scores_transposed",
+        "xyxy_scores"
+      ]
+    },
+    "classes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "conf_threshold",
+          "min_box_area_ratio",
+          "max_box_area_ratio"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "conf_threshold": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          },
+          "min_box_area_ratio": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          },
+          "max_box_area_ratio": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          }
+        }
+      }
+    },
+    "nms_iou_threshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "agnostic_nms_iou_threshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.8
+    },
+    "temporal_filter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "window_size_m",
+        "min_hits_k",
+        "ema_alpha"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "window_size_m": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "min_hits_k": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "ema_alpha": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "max_age": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 10
+        }
+      }
+    }
+  }
+}

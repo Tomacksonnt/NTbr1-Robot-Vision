@@ -1,0 +1,14 @@
+{
+  "precision": 1.0,
+  "recall": 1.0,
+  "mAP50": 1.0,
+  "mAP50_95": 0.897897218293258,
+  "per_class_ap50": {
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0
+  },
+  "empty_frame_count": 100,
+  "empty_frame_fp_count": 0,
+  "empty_frame_fp_rate": 0.0
+}

@@ -1,0 +1,41 @@
+# Build & C++ artifacts
+build/
+*.exe
+*.obj
+*.o
+*.a
+*.dll
+*.lib
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+*.egg-info/
+
+# Training runs & heavy checkpoints (exceed GitHub 100MB limit)
+runs/
+*.pt
+*.pth
+*.ckpt
+models/rtdetr/*.onnx
+models/yoloworld/*.onnx
+
+# Secrets & credentials (NEVER commit)
+Kaggle_api.txt
+kaggle.json
+.env
+.env.*
+secrets.*
+*.pem
+*.key
+*.pfx
+*.p12
+credentials.json
+token.json
+service_account.json
+
+# Vercel local state
+.vercel/

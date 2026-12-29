@@ -1,0 +1,45 @@
+add_executable(b2_cpp_tests test_cpp_runtime.cpp)
+target_link_libraries(b2_cpp_tests PRIVATE b2_detector)
+if(MSVC)
+    target_compile_options(b2_cpp_tests PRIVATE /W4 /permissive-)
+else()
+    target_compile_options(b2_cpp_tests PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+
+add_executable(b2_bench_memory bench_memory_loop.cpp)
+target_link_libraries(b2_bench_memory PRIVATE b2_detector)
+if(WIN32)
+    target_link_libraries(b2_bench_memory PRIVATE psapi)
+endif()
+if(MSVC)
+    target_compile_options(b2_bench_memory PRIVATE /W4 /permissive-)
+else()
+    target_compile_options(b2_bench_memory PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+
+add_executable(b2_grasp_tests test_grasp_pose.cpp)
+target_link_libraries(b2_grasp_tests PRIVATE b2_detector)
+if(MSVC)
+    target_compile_options(b2_grasp_tests PRIVATE /W4 /permissive-)
+else()
+    target_compile_options(b2_grasp_tests PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+
+if(DEFINED B2_ORT_DLL)
+    foreach(tgt b2_cpp_tests b2_bench_memory b2_grasp_tests)
+        add_custom_command(TARGET ${tgt} POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different "${B2_ORT_DLL}" "$<TARGET_FILE_DIR:${tgt}>"
+        )
+    endforeach()
+endif()
+if(DEFINED B2_ORT_SHARED_DLL)
+    foreach(tgt b2_cpp_tests b2_bench_memory b2_grasp_tests)
+        add_custom_command(TARGET ${tgt} POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different "${B2_ORT_SHARED_DLL}" "$<TARGET_FILE_DIR:${tgt}>"
+        )
+    endforeach()
+endif()
+
+add_test(NAME b2_cpp_unit_tests COMMAND b2_cpp_tests)
+add_test(NAME b2_cpp_memory_loop_5000 COMMAND b2_bench_memory)
+add_test(NAME b2_grasp_tests COMMAND b2_grasp_tests)

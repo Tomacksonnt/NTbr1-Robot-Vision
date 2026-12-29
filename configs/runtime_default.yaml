@@ -1,0 +1,27 @@
+execution_provider_priority: ["tensorrt", "cuda", "openvino", "xnnpack", "cpu"]
+intra_op_threads: 4
+memory_arena_limit_mb: 512
+graph_optimization: "all"
+
+conf_floor: 0.25
+static_image_conf_boost: 0.05
+nms_iou_threshold: 0.45
+agnostic_nms_iou_threshold: 0.80
+aspect_ratio_bounds: [0.08, 12.0]
+
+temporal_filter:
+  enabled: true
+  window_size_m: 5
+  min_hits_k: 3
+  max_age: 10
+  ema_alpha: 0.65
+
+rgbd:
+  depth_core_ratio: 0.30
+  min_valid_depth_mm: 50
+  max_valid_depth_mm: 10000
+
+udp_publisher:
+  enabled: false
+  host: "127.0.0.1"
+  port: 5555

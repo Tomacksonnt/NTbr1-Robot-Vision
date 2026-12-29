@@ -1,0 +1,49 @@
+{
+  "model_name": "model",
+  "input_shape": [
+    1,
+    3,
+    160,
+    160
+  ],
+  "strides": [
+    8,
+    16,
+    32
+  ],
+  "reg_max": 16,
+  "nms_enabled": true,
+  "output_format": "xywh_scores_transposed",
+  "classes": [
+    {
+      "id": 0,
+      "name": "red_cube",
+      "conf_threshold": 0.525,
+      "min_box_area_ratio": 0.040391,
+      "max_box_area_ratio": 0.119629
+    },
+    {
+      "id": 1,
+      "name": "green_block",
+      "conf_threshold": 0.5,
+      "min_box_area_ratio": 0.042188,
+      "max_box_area_ratio": 0.128516
+    },
+    {
+      "id": 2,
+      "name": "blue_ball",
+      "conf_threshold": 0.325,
+      "min_box_area_ratio": 0.041309,
+      "max_box_area_ratio": 0.130811
+    }
+  ],
+  "nms_iou_threshold": 0.45,
+  "agnostic_nms_iou_threshold": 0.8,
+  "temporal_filter": {
+    "enabled": true,
+    "window_size_m": 5,
+    "min_hits_k": 3,
+    "ema_alpha": 0.4,
+    "max_age": 10
+  }
+}

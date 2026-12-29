@@ -1,0 +1,21 @@
+cmake_minimum_required(VERSION 3.20)
+project(B2RobotVision VERSION 0.1.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+option(B2_WITH_CUDA "Enable CUDA Execution Provider" OFF)
+option(B2_WITH_TENSORRT "Enable TensorRT Execution Provider" OFF)
+option(B2_WITH_OPENVINO "Enable OpenVINO Execution Provider" OFF)
+option(B2_WITH_XNNPACK "Enable XNNPACK Execution Provider" OFF)
+option(B2_WITH_REALSENSE "Enable Intel RealSense SDK support" OFF)
+option(B2_WITH_ORBBEC "Enable Orbbec SDK support" OFF)
+option(B2_WITH_UDP "Enable UDP JSON publisher" ON)
+option(B2_BUILD_TESTS "Build C++ unit tests" ON)
+
+if(B2_BUILD_TESTS)
+    enable_testing()
+endif()
+add_subdirectory(cpp_runtime)

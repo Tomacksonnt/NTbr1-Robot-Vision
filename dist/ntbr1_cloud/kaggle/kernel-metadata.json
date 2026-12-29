@@ -1,0 +1,15 @@
+{
+  "id": "<KAGGLE_USERNAME>/ntbr1-coco80-t4x2",
+  "title": "NTbr1 COCO80 B2Net-S T4x2",
+  "code_file": "ntbr1_kaggle_kernel.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "awsaf49/coco-2017-dataset"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}
